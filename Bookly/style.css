@@ -1,0 +1,438 @@
+/* ===== RESET GLOBAL I ELEMENTEVE ===== */
+/* Këto CSS rregullat hiqen të gjitha konfigurimet e parazgjedhura të browser-it
+   (margin, padding, font) si të jenë të njëjta në të gjitha shfletuesit. */
+* {
+  box-sizing: border-box; /* Bën që width dhe height të përfshijnë border dhe padding. */
+  margin: 0; /* Heq margin-in e parazgjedhur të browser-it. */
+  padding: 0; /* Heq padding-in e parazgjedhur të browser-it. */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Përcakton fontit në të gjithë faqen. */
+}
+
+/* ===== STILIZIMI I FAQES KRYESORE ===== */
+/* body përcakton pamjen bazë të faqes: ngjyrat, sfond, dhe hapësirat. */
+body {
+  min-height: 100vh; /* Bën që faqja të zërë minimalisht 100% të lartësisë së ekranit. */
+  background: linear-gradient(180deg, #f7f1ea 0%, #f2e7da 100%); /* Krijon ngjyrë gradienti nga i lehtë në më të errët (nga lart poshtë). */
+  color: #2e241d; /* Përcakton ngjyrën e tekstit si gri-kafe të errët për lexueshmëri të mirë. */
+  padding: 32px 20px 60px; /* Shton hapësirë brenda faqes: 32px sipër, 20px anësor, 60px poshtë (për footer ose spacing). */
+}
+
+/* ===== HEADER DHE BRANDI ===== */
+/* Seksioni i header-it përmban logo dhe tagline-in e faqes. */
+.app-header {
+  text-align: center; /* Qendra e tekstit horizontalisht. */
+  margin-bottom: 26px; /* Shton hapësirë poshtë header-it deri te search area. */
+}
+
+/* Stilizimi i emrit të brand-it "BOOKLY" */
+.brand {
+  font-size: clamp(2.1rem, 4vw, 3.4rem); /* Madhësia e fontit është responsive: min 2.1rem, max 3.4rem, bazuar në gjerësinë e ekranit. */
+  letter-spacing: 0.18em; /* Shton hapësirë midis shkronjave për efekt elegant. */
+  font-weight: 800; /* Bën fontit shumë të peshë (bold), pra më të dukshëm. */
+  color: #1f1a16; /* Ngjyra shumë e errët (gri-kafe) për kontrast të mirë. */
+  text-transform: uppercase; /* Shndërron të gjithë tekstin në shkronja të mëdha. */
+  margin-bottom: 8px; /* Shton hapësirë midis brand-it dhe tagline-it. */
+}
+
+/* Stil për tagline-in nën brand (p.sh. "Discover Books Online") */
+.tagline {
+  color: #7b655c; /* Ngjyra më e lehtë (gri-kafe më e ndritshme) se brand-i. */
+  font-size: 0.96rem; /* Më e vogël se brand-i. */
+  letter-spacing: 0.08em; /* Shton pak hapësirë midis shkronjave. */
+  text-transform: uppercase; /* Shndërron në shkronja të mëdha. */
+}
+
+
+/* ===== ZONA E KËRKIMIT ===== */
+/* Ky seksion përmban kutinë e kërkimit dhe butonin e kërkimit si një grup. */
+.search-area {
+  max-width: 760px; /* Kufinon gjerësinë maksimale në 760px për të mos u shtrirë shumë në ekrane të mëdha. */
+  margin: 0 auto 22px; /* Qendra horizontalisht (auto anësor), 22px hapësirë poshtë. */
+  display: flex; /* Përdor flexbox për të rreshtuar input dhe button në rresht. */
+  gap: 12px; /* Shton hapësirë 12px midis input-it dhe butonit. */
+  padding: 10px; /* Shton hapësirë brenda kuti-s se kërkimit. */
+  background: rgba(255,255,255,0.56); /* Ngjyra e bardhë me transparencë 56% (semi-transparent). */
+  border: 1px solid rgba(86, 57, 38, 0.12); /* Kufi i hollë, ngjyrë kahafe me transparencë. */
+  border-radius: 18px; /* Bën këndet e kutis të rrumbullakanë (18px radius). */
+  box-shadow: 0 12px 30px rgba(101, 71, 48, 0.08); /* Shton hije të butë për efekt të thellësisë. */
+  position: relative; /* Për të pozicionuar sugjerimë absolutisht brenda. */
+}
+
+/* Stil për kutinë e tekstit të kërkimit */
+#searchInput {
+  flex: 1; /* Zë sa më shumë hapësirë të mundshme në rresht. */
+  padding: 16px 18px; /* Hapësirë brenda kutisë: 16px vertikalisht, 18px horizontalisht. */
+  border-radius: 12px; /* Këndet e rrumbullakanë. */
+  border: 1px solid #d8c5b4; /* Kufi me ngjyrë të lehtë. */
+  background: #fffdfb; /* Ngjyra e bardhë shumë të lehtë. */
+  color: #2d241f; /* Ngjyra e tekstit të rrumbullakanë. */
+  font-size: 0.98rem; /* Madhësia e fontit pak më e vogël se normal. */
+  outline: none; /* Heq outline-in e parazgjedhur të browser-it kur klikojmë. */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Animon ndryshimet e kufit dhe hijes në 0.2s. */
+}
+
+/* Teksti i tutje (placeholder) brenda input-it */
+#searchInput::placeholder {
+  color: #9a867d; /* Ngjyra më e ndritshme për të treguar se është placeholder. */
+}
+
+/* Stil kur input-i ka fokus (p.sh. kur klikohemi brenda) */
+#searchInput:focus {
+  border-color: #d87d3b; /* Ndryshon ngjyrën e kufit në oranzhë. */
+  box-shadow: 0 0 0 4px rgba(216, 125, 59, 0.1); /* Shton hije të lehtë oranzheje rreth kutisë. */
+}
+
+/* ===== SUGJERIME KËRKIMI (AUTOCOMPLETE) ===== */
+/* Kutia e sugjerimeve shfaqet ndërsa përdoruesi shkruan në search. */
+.suggestions-box {
+  position: absolute; /* Pozicionohet mbi elementet tjera. */
+  top: 100%; /* Fillim nga fundi i search-area-s. */
+  left: 10px; /* Distancë nga e majta. */
+  right: 10px; /* Distancë nga e djathta. */
+  background: #fffdfb; /* Ngjyra e bardhë. */
+  border: 1px solid #d8c5b4; /* Kufi i lehtë. */
+  border-radius: 12px; /* Këndet e rrumbullakanë. */
+  box-shadow: 0 8px 20px rgba(101, 71, 48, 0.15); /* Hije për efekt të thellësisë. */
+  z-index: 100; /* Sigurohet se shfaqet mbi elementet tjera. */
+  max-height: 300px; /* Lartësia maksimale për të mos u shtrirë shumë. */
+  overflow-y: auto; /* Scroll nëse ka shumë sugjerime. */
+  margin-top: 4px; /* Pak hapësirë midis search-area-s. */
+}
+
+/* Lista e sugjerimeve (UL element) */
+.suggestions-list {
+  list-style: none; /* Heq pika të listës. */
+  padding: 0; /* Heq padding-in e parazgjedhur. */
+  margin: 0; /* Heq margin-in e parazgjedhur. */
+}
+
+/* Çdo sugjenim i vetëm (LI element) */
+.suggestion-item {
+  padding: 12px 16px; /* Hapësirë brenda secilit sugjenim. */
+  font-size: 0.9rem; /* Tekst pak më i vogël. */
+  color: #2d241f; /* Ngjyra e errët. */
+  cursor: pointer; /* Tregon se është klikues. */
+  border-bottom: 1px solid rgba(216, 181, 155, 0.3); /* Kufi i hollë midis sugjerimeve. */
+  transition: background-color 0.15s ease; /* Animon ndryshimin e ngjyrës kur hoveris. */
+}
+
+/* Efekti kur mouse-i është mbi një sugjenim */
+.suggestion-item:hover {
+  background-color: #f5efe9; /* Ngjyra e lehtë kafe e pasmës. */
+}
+
+/* Heq kufitin nga sugjenimi i fundit */
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+/* Mesazhi kur nuk ka asnjë libër relevant për query-n e shkruar */
+.suggestion-empty {
+  cursor: default; /* Nuk është klikues, thjesht informativ. */
+  color: #8a7a6d; /* Ngjyrë më e zbehtë se sugjerimet normale. */
+  text-align: center; /* Vendoset në qendër për t'u dalluar nga listat. */
+}
+
+.suggestion-empty:hover {
+  background-color: transparent; /* Mos e trajto si hover-ueshëm si sugjerimet e tjera. */
+}
+
+/* ===== BUTONAT ===== */
+/* Këto rregulla CSS zbatohen në të gjithë butonat: search, random, details, pagination. */
+#searchBtn,
+.random-btn,
+.details-btn,
+.pagination button {
+  padding: 14px 22px; /* Hapësirë brenda butonit: 14px vertikalisht, 22px horizontalisht. */
+  border-radius: 12px; /* Këndet e rrumbullakanë për efekt modern. */
+  border: none; /* Heq kufitin e parazgjedhur. */
+  background: linear-gradient(135deg, #d98d4d, #bf5e2c); /* Gradienti oranzheje nga i ndritshëm në më të errët. */
+  color: #fff; /* Teksti i bardhë. */
+  font-size: 0.92rem; /* Madhësi fondii pak më e vogël. */
+  font-weight: 600; /* Fontii i peshës mesatare (bold). */
+  cursor: pointer; /* Tregon se elementi është klikues. */
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease; /* Animon tre veti: pozicioni, hija, transparenca. */
+  box-shadow: 0 10px 18px rgba(191, 94, 44, 0.18); /* Hije fillestare për efekt të thellësisë. */
+}
+
+/* Kur mbusen butonat me mouse (hover) */
+#searchBtn:hover,
+.random-btn:hover,
+.details-btn:hover {
+  transform: translateY(-2px); /* E ngre butonin 2px lart kur mouse-i është mbi të. */
+  box-shadow: 0 12px 22px rgba(191, 94, 44, 0.22); /* Bën hijen më të madhe për efekt të aktivizimit. */
+}
+
+/* Butonat e çaktivizuar (si previous/next pa rezultate tjera) */
+.pagination button:disabled {
+  opacity: 0.45; /* Bën butonin më transparent (50% shikueshmëri). */
+  cursor: not-allowed; /* Tregon se butoni nuk është klikues. */
+  transform: none; /* Heq animacionin e ngritjes. */
+  box-shadow: none; /* Heq hijen. */
+}
+
+
+/* ===== MESAZHI I STATUSIT ===== */
+/* Shfaq mesazhe si "Loading..." ose "No books found" */
+.state-message {
+  text-align: center; /* Qendra horizontalisht. */
+  color: #7a6057; /* Ngjyra gri-kafe më e ndritshme. */
+  margin: 26px auto 18px; /* Hapësirë lart dhe poshtë. */
+  font-size: 0.95rem; /* Madhësi fondii pak më e vogël. */
+}
+
+/* ===== GRID I REZULTATEVE ===== */
+/* Këtu shfaqen kartat e librave në ndarje të brinjëve të përshtatshme. */
+.results-grid {
+  max-width: 1200px; /* Gjerësia maksimale për të mbajtur dizajnin në madhësi të mirë. */
+  margin: 0 auto; /* Qendra horizontalisht. */
+  display: grid; /* Përdor CSS Grid për të rreshtuar kartat në rreshta/kolona. */
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); /* Krijon kolona dinamike: 210px minimum, rritet sipas hapësirës. */
+  gap: 22px; /* Shton hapësirë 22px midis kartave. */
+}
+
+/* ===== KARTAT E LIBRAVE ===== */
+/* Çdo karta përmban imazhin, titullin, autorin dhe butonin e detajit. */
+.book-card {
+  background: rgba(255,255,255,0.78); /* Ngjyra e bardhë me transparencë. */
+  border: 1px solid rgba(92, 67, 53, 0.12); /* Kufi shumë i hollë. */
+  border-radius: 18px; /* Këndet e rrumbullakanë. */
+  padding: 14px; /* Hapësirë brenda kartës. */
+  text-align: left; /* Teksti ka përpjestim majtas (default për shqiptaren). */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animon pozicionin dhe hijen kur ndikohemi. */
+  box-shadow: 0 14px 26px rgba(78, 54, 38, 0.06); /* Hije e hollë fillestare. */
+}
+
+/* Kur mouse-i është mbi kartën (hover) */
+.book-card:hover {
+  transform: translateY(-5px); /* E ngre kartën 5px lart për efekt të "ngritjes". */
+  box-shadow: 0 18px 30px rgba(78, 54, 38, 0.1); /* Bën hijen më të dukshme. */
+}
+
+
+/* ===== IMAZHET E KOPERTINAVE TË LIBRAVE ===== */
+/* Imazhet e kopertinave duhet të kenë proporcion të caktuar dhe mbuluese e saktë. */
+.book-cover {
+  width: 100%; /* Zë të gjithë gjerësinë e kartës. */
+  height: 250px; /* Lartësi fikse për konsistencë vizuale. */
+  object-fit: cover; /* Mbush hapësirën pa distortim, prerë teprat. */
+  border-radius: 12px; /* Këndet e rrumbullakanë. */
+  margin-bottom: 12px; /* Shton hapësirë poshtë imazhit. */
+  display: block; /* Bën imazhin "block element" për të hequr çdo hapësirë të padëshirueshme. */
+}
+
+/* Kur kopertina nuk është e disponueshme (fallback) */
+.no-cover {
+  height: 250px; /* Çdo njëkohë lartësi si book-cover. */
+  border-radius: 12px; /* Këndet e njëjta të rrumbullakanë. */
+  background: linear-gradient(135deg, #f1e3d6, #efe7de); /* Gradienti i njëjtë si fjoni background. */
+  border: 1px dashed rgba(120, 90, 73, 0.3); /* Kufi "prik" (dashed) për të dalë ndryshe. */
+  display: flex; /* Përdor flexbox. */
+  align-items: center; /* Qendra vertikalisht. */
+  justify-content: center; /* Qendra horizontalisht. */
+  color: #7b645d; /* Ngjyra e tekstit gri-kafe. */
+  font-size: 0.78rem; /* Tekst i vogël. */
+  margin-bottom: 12px; /* Hapësirë poshtë si book-cover. */
+  padding: 10px; /* Hapësirë brenda kutisë. */
+  text-align: center; /* Teksti qendra. */
+}
+
+/* ===== DETAJET E LIBRIT (TITULL, AUTOR, META) ===== */
+/* Këto klasa stilizojnë informacionin e shfaqur në secilën kartë. */
+
+/* Titull i librit */
+.book-title {
+  font-size: 1rem; /* Madhësi normale, pak më e vogël se normale. */
+  color: #2b201b; /* Ngjyra e errët. */
+  margin-bottom: 6px; /* Hapësirë midis titullit dhe autorit. */
+  line-height: 1.35; /* Lartësia e rreshtit për tekstin shumë-rreshtesh. */
+  font-weight: 700; /* Bold. */
+}
+
+/* Emri i autorit */
+.book-author {
+  font-size: 0.75rem; /* Tekst shumë i vogël. */
+  color: #b56b37; /* Ngjyra oranzheje e ndritshme. */
+  margin-bottom: 8px; /* Hapësirë poshtë. */
+  font-weight: 600; /* Semi-bold. */
+  letter-spacing: 0.04em; /* Shton hapësirë midis shkronjave. */
+  text-transform: uppercase; /* Shndërron në shkronja të mëdha. */
+}
+
+/* Meta informacioni (vit, botimet) */
+.book-meta {
+  font-size: 0.72rem; /* Tekst shumë i vogël. */
+  color: #7d6a62; /* Ngjyra gri-kafe. */
+  margin-bottom: 12px; /* Hapësirë midis meta-s dhe butonit. */
+}
+
+/* Butoni "View Details" në kartë */
+.details-btn {
+  width: 100%; /* Zë gjerësinë e plotë të kartës. */
+  font-size: 0.8rem; /* Tekst i vogël. */
+  letter-spacing: 0.03em; /* Hapësirë midis shkronjave. */
+  padding: 10px 12px; /* Hapësirë më të vogël se butonat e mëdha. */
+}
+
+
+/* ===== PAGINIMI ===== */
+/* Kontrollon shfaqjen e butonavet Previous, Next dhe numrit të faqes. */
+.pagination {
+  max-width: 420px; /* Gjerësia maksimale. */
+  margin: 26px auto 0; /* Qendra horizontalisht, hapësirë lart. */
+  display: flex; /* Përdor flexbox për të rreshtuar elementet në rresht. */
+  justify-content: center; /* Qendra e elementeve në rresht. */
+  align-items: center; /* Përlythesin vertikalisht. */
+  gap: 16px; /* Hapësirë midis butonavet. */
+}
+
+/* ===== BUTONI I RANDOM PICK ===== */
+/* Butoni për të zgjedhur nj libër të rastësishëm. */
+.random-btn {
+  display: block; /* Në linjë vetë në rresht. */
+  margin: 24px auto 0; /* Qendra horizontalisht, hapësirë lart. */
+}
+
+/* ===== KLASA E FSHEHJES (UTILITY) ===== */
+/* Kjo klasë përdoret për të fshehur elemente. */
+.hidden {
+  display: none !important; /* Hid elementin plotësisht. !important siguron që kjo mbipërdoset të gjithë rregullave tjera. */
+}
+
+
+/* ===== MODALI (DRITARJA E DETAJEVE) ===== */
+/* Modali është dritje që hapet mbi faqen me informacionin e plotë të librit. */
+
+/* Shtresa e mbulimit të modalit (sfond i errët mbrapa) */
+.modal-overlay {
+  position: fixed; /* Mbetet në pozicion edhe kur scrollohet. */
+  inset: 0; /* Mbull të gjithë ekranin (top, right, bottom, left = 0). */
+  background: rgba(25, 19, 15, 0.62); /* Ngjyra e errët me transparencë 62% për efekt "tembulli". */
+  display: flex; /* Përdor flexbox për të qendra-d modatin. */
+  align-items: center; /* Qendra vertikalisht. */
+  justify-content: center; /* Qendra horizontalisht. */
+  padding: 20px; /* Hapësirë në skajet për ekrane të vogla. */
+}
+
+/* Kontejneri kryesor i modalit */
+.modal {
+  position: relative; /* Për të pozicionuar butonin e mbylljes në qoshe. */
+  max-width: 440px; /* Gjerësia maksimale e modalit. */
+  width: 100%; /* Zë 100% të gjerësisë në ekrane të vogla. */
+  max-height: 85vh; /* Lartësia maksimale 85% të ekranit. */
+  overflow-y: auto; /* Lejon scrollimin nëse përmbajtja është shumë e madhe. */
+  background: #fffdfb; /* Ngjyra e bardhë. */
+  border: 1px solid rgba(116, 82, 66, 0.12); /* Kufi shumë i hollë. */
+  border-radius: 22px; /* Këndet e rrumbullakanë. */
+  padding: 26px 22px 20px; /* Hapësirë brenda: 26px sipër (për butonin e mbylljes), 22px anësor, 20px poshtë. */
+  box-shadow: 0 24px 50px rgba(46, 32, 23, 0.18); /* Hije e madhe për efekt të "ngritjes". */
+}
+
+/* Butoni i mbylljes (X) në qoshen e sipërme të djathtë */
+.close-btn {
+  position: absolute; /* Pozicion relativ ndaj modalit. */
+  top: 14px; /* 14px nga topi. */
+  right: 14px; /* 14px nga e djathta. */
+  background: #f3e6d8; /* Ngjyra e lehtë kafe. */
+  border: none; /* Pa kufi. */
+  color: #4f382d; /* Ngjyra e tekstit e errët. */
+  width: 34px; /* Gjerësi fikse për të qenë katror. */
+  height: 34px; /* Lartësi fikse. */
+  border-radius: 50%; /* E bën rrethore. */
+  cursor: pointer; /* Tregon se është klikues. */
+  font-size: 1rem; /* Madhësia e ikona X. */
+}
+
+/* ===== PËRMBAJTJA E MODALIT ===== */
+/* Këtu shfaqen imazhi i kopertinës, titull, autor, dhe temat e librit. */
+
+/* Imazhi i kopertinës në modal (më i madh se në kartë) */
+.modal-cover {
+  width: 100%; /* Zë të gjithë gjerësinë. */
+  max-height: 420px; /* Lartësia maksimale. */
+  object-fit: contain; /* Tregon të gjithën imazhin pa prerje. */
+  background: #f5efe9; /* Ngjyra e pasmës për transparencën. */
+  border-radius: 14px; /* Këndet e rrumbullakanë. */
+  margin-bottom: 18px; /* Hapësirë poshtë imazhit. */
+  display: block; /* Block element. */
+}
+
+/* Fallback për modal kur nuk ka imazh */
+.modal-no-cover {
+  height: 220px; /* Lartësi më e vogël se book-cover. */
+  margin-bottom: 18px; /* Hapësirë poshtë. */
+}
+
+/* Titull i librit në modal */
+.modal-title {
+  font-size: 1.5rem; /* Tekst më i madh se në kartë. */
+  color: #2d211d; /* Ngjyra e errët. */
+  margin-bottom: 8px; /* Hapësirë poshtë titullit. */
+  line-height: 1.3; /* Lartësia e rreshtit. */
+}
+
+/* Emri i autorit në modal */
+.modal-author {
+  color: #b86c3c; /* Ngjyra oranzheje. */
+  margin-bottom: 10px; /* Hapësirë poshtë. */
+  font-size: 0.9rem; /* Madhësi normale. */
+  font-weight: 600; /* Semi-bold. */
+}
+
+/* Meta informacioni në modal (vit, botimet) */
+.modal-meta {
+  font-size: 0.84rem; /* Tekst i vogël. */
+  color: #6d5b53; /* Ngjyra gri-kafe. */
+  margin-bottom: 12px; /* Hapësirë poshtë. */
+}
+
+/* Temat/kategoritë e librit */
+.modal-subjects {
+  font-size: 0.75rem; /* Tekst shumë i vogël. */
+  color: #7c665d; /* Ngjyra gri-kafe. */
+  margin-bottom: 12px; /* Hapësirë poshtë. */
+  line-height: 1.6; /* Lartësia e rreshtit më e madhe për lexueshmëri. */
+}
+
+/* Lidhja për të hapur librin në OpenLibrary */
+.modal-link {
+  color: #c86d2b; /* Ngjyra oranzheje e ndritshme. */
+  font-size: 0.85rem; /* Tekst i vogël. */
+  text-decoration: none; /* Pa underline. */
+  font-weight: 600; /* Semi-bold. */
+}
+
+/* Kur mouse-i është mbi lidhje */
+.modal-link:hover {
+  text-decoration: underline; /* Shton underline. */
+}
+
+
+
+/* ===== RESPONSIVE DESIGN (EKRANE TË VOGLA) ===== */
+/* Këto rregulla CSS zbatohen vetëm kur gjerësia e ekranit është më e vogël se 500px (telefon). */
+@media (max-width: 500px) {
+  /* Zvogëlon padding-in e body-t për të marrë më shumë hapësirë. */
+  body {
+    padding-left: 14px; /* Zvogëlim nga 20px në 14px. */
+    padding-right: 14px; /* Zvogëlim nga 20px në 14px. */
+  }
+
+  /* Në telefon, search input dhe button duhet të jenë në kolona (vertikalisht) jo në rresht. */
+  .search-area {
+    flex-direction: column; /* Ndryshon rresht në kolona. */
+    padding: 12px; /* Zvogëlim padding-i. */
+  }
+
+  /* Në telefon, kartat duhet të jenë në 2 kolona jo më shumë. */
+  .results-grid {
+    grid-template-columns: 1fr 1fr; /* Vetëm 2 kolona për ekrane të vogla. */
+  }
+
+  /* Imazhet e kopertinave bëhen më të vogla në telefon. */
+  .book-cover,
+  .no-cover {
+    height: 200px; /* Zvogëlim nga 250px në 200px. */
+  }
+}
+
